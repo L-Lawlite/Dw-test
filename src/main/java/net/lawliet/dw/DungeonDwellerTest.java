@@ -1,5 +1,7 @@
 package net.lawliet.dw;
 
+import net.lawliet.dw.registries.DwEntityTypes;
+import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -14,5 +16,10 @@ public class DungeonDwellerTest {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public DungeonDwellerTest(IEventBus modEventBus, ModContainer modContainer) {
+        DwEntityTypes.register(modEventBus);
+    }
+
+    public static Identifier createIdentifier(String name) {
+        return Identifier.fromNamespaceAndPath(MODID, name);
     }
 }
